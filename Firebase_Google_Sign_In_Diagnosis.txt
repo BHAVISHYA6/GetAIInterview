@@ -1,0 +1,140 @@
+React and Node.js Interview Flow Diagnosis
+===========================================
+
+Required fixes
+--------------
+
+1. Complete one valid Firebase/Google sign-in session so the backend receives a token cookie.
+2. Replace the OpenRouter API key in server/.env with a valid key for the OpenRouter account.
+3. Correct server/services/openRouter.services.js so Authorization is:
+
+   Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`
+
+4. Restart the Node server after changing server/.env.
+5. Use one consistent frontend origin: http://localhost:5173.
+6. Keep the backend running at http://localhost:6001.
+
+Do not change the React application after a failed Firebase popup. Firebase COOP window.closed warnings do not directly prevent the resume or question-generation APIs.
+
+1. /api/user/current-user - 401 Unauthorized
+------------------------------------------------
+
+Relevant frontend file:
+- client/src/App.jsx
+
+App.jsx requests /api/user/current-user automatically during application startup.
+
+Relevant backend files:
+- server/routes/user.route.js
+- server/middlewares/isAuth.js
+- server/controllers/user.controller.js
+
+The user route is protected by isAuth. isAuth checks req.cookies.token and returns 401 if the cookie is missing.
+
+The 401 is normal when no user is logged in. It occurs before resume upload or question generation because the frontend starts an application-wide current-user request.
+
+After successful Firebase sign-in:
+- client/src/pages/Auth.jsx calls signInWithPopup(auth, provider).
+- Auth.jsx sends the Firebase name and email to /api/auth/google.
+- server/controllers/auth.controller.js creates or finds the MongoDB user.
+- auth.controller.js creates a JWT and sets it in the httpOnly token cookie.
+
+If Firebase sign-in fails or the token cookie is not sent, /api/user/current-user continues to return 401.
+
+2. Firebase COOP window.closed warnings
+----------------------------------------
+
+Relevant frontend file:
+- client/src/pages/Auth.jsx
+
+The COOP window.closed messages are browser popup warnings. They indicate that the Google sign-in popup's cross-origin-opener-policy state was blocked or reset.
+
+These warnings alone do not cause /api/interview/resume or /api/interview/generate-questions to return 500.
+
+The popup must complete successfully before:
+- /api/auth/google creates or finds a user
+- the backend sets the token cookie
+- protected interview endpoints accept the request
+
+3. /api/interview/resume - 500 Internal Server Error
+----------------------------------------------------
+
+Frontend chain:
+- client/src/components/Step1SetUp.jsx
+- handleUploadResume creates multipart/form-data.
+- It appends the selected PDF under the field name "resume".
+- It sends POST /api/interview/resume with credentials.
+
+Backend chain:
+- server/routes/interview.route.js
+- server/middlewares/isAuth.js
+- server/middlewares/multer.js
+- server/controllers/interview.controller.js
+- server/services/openRouter.services.js
+
+Route order:
+1. isAuth validates the token cookie.
+2. Multer receives the uploaded PDF.
+3. analyzeResume reads the uploaded file.
+4. pdfjs-dist extracts text from every PDF page.
+5. analyzeResume sends the extracted text to askAi.
+
+The live server log showed:
+
+OpenRouter API error: Missing Authentication header
+OpenRouter API error: DC1F0000:error:0A0003FC:SSL routines:ssl3_read_bytes:sslv3 alert bad record
+
+The configured OpenRouter key was directly tested and returned HTTP 401.
+
+Current root cause:
+- server/services/openRouter.services.js currently does not send a valid Authorization header.
+- The configured server/.env key is not accepted by OpenRouter.
+- The OpenRouter TLS/SSL connection failure is also present in the live log.
+
+The catch block in analyzeResume in server/controllers/interview.controller.js converts this external AI failure into HTTP 500 and removes the temporary upload file.
+
+4. /api/interview/generate-questions - 500
+--------------------------------------------
+
+Frontend chain:
+- client/src/components/Step1SetUp.jsx
+- handleStart sends role, experience, mode, resumeText, projects, and skills.
+- It sends POST /api/interview/generate-questions with credentials.
+
+Backend chain:
+- server/routes/interview.route.js
+- server/middlewares/isAuth.js
+- server/controllers/interview.controller.js
+- server/services/openRouter.services.js
+
+generateQuestions validates role, experience, and mode.
+It looks up the user and verifies that the user has at least 50 credits.
+It builds the interview prompt and calls askAi.
+
+The live server repeatedly logged:
+
+OpenRouter API error: Missing Authentication header
+failed to create interview
+
+A valid OpenRouter key is required before askAi can receive five questions.
+
+The controller catches the resulting OpenRouter failure and returns HTTP 500.
+
+Exact end-to-end sequence
+-------------------------
+
+1. Firebase sign-in can fail or remain stale.
+2. /api/user/current-user returns 401 because no valid token cookie exists.
+3. Resume upload reaches the backend but fails at OpenRouter resume analysis.
+4. Question generation reaches the backend but fails at the same OpenRouter authorization path.
+5. Both AI controller operations catch the external failure and return 500.
+
+Required result
+---------------
+
+After fixes:
+1. Firebase sign-in completes.
+2. /api/auth/google sets the backend token cookie.
+3. /api/user/current-user returns 200.
+4. /api/interview/resume analyzes the PDF and returns role, experience, projects, skills, and resumeText.
+5. /api/interview/generate-questions calls OpenRouter successfully and creates exactly five questions.

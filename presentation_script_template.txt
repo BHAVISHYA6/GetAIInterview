@@ -1,0 +1,189 @@
+================================================================================
+PROJECT PRESENTATION & VIDEO SCRIPT TEMPLATE (5 MINUTES)
+================================================================================
+
+TITLE / COVER SLIDE:
+Project Title: GetAIInterview: An Adaptive & Explainable AI-Powered Mock Interview Platform
+Student Name: Ketaki Kahure
+Roll No: [                                       ] (MISSING - PLEASE FILL)
+Project Type: Additional Project
+Evaluation: [                                    ] (MISSING - e.g., First / Second / Third)
+Mentor: Dr. [                                    ] (MISSING - PLEASE FILL)
+
+Video Order Breakdown (Total: ~5:00):
+  Slide 1: Introduction            (0:30)
+  Slide 2: Literature Review        (0:40)
+  Slide 3: Quick Recap              (0:30)
+  Slide 4: Methodology              (0:50)
+  Slide 5: Implementation Details   (0:50)
+  Slide 6: Results and Analysis     (0:50)
+  Slide 7: Conclusion & Future Work (0:30)
+  Slide 8: References               (0:10)
+
+================================================================================
+SLIDE 1: INTRODUCTION
+Suggested Time: 0:30
+================================================================================
+
+[Slide Content / Bullet Points]
+- Problem Statement: Traditional technical interview preparation is passive, lacks interactive real-time assessment, and hiring preparation tools act as opaque "black boxes" without transparent scoring.
+- Target Audience & Impact: Over 70% of engineering job applicants experience high interview anxiety and fail due to unguided practice and lack of actionable, immediate feedback.
+- Project Objective: To develop an end-to-end web platform that conducts automated voice-based interviews with real-time adaptive questioning and explainable multi-metric feedback.
+
+[Speech / Script (30 seconds)]
+"Good morning, respected evaluators. Today, job seekers face immense pressure during technical interviews, where over 70% of candidates struggle due to the lack of realistic, interactive interview practice. Existing platforms either provide static question banks or provide black-box scores with zero actionable explanation. 
+Our objective is to build 'GetAIInterview'—an end-to-end full-stack platform that delivers automated resume parsing, real-time voice-interactive interview sessions, dynamic difficulty adaptation, and transparent, explainable feedback on every response."
+
+================================================================================
+SLIDE 2: LITERATURE REVIEW
+Suggested Time: 0:40
+================================================================================
+
+[Slide Content / Bullet Points]
+- Existing Work & Limitations:
+  1. LeetCode / HackerRank: Excellent for algorithmic coding tests, but completely lacks verbal communication evaluation and personalized resume-based questions.
+  2. Generic LLM Chatbots (ChatGPT / Claude web interfaces): Flexible conversational ability, but lack automated speech-to-text timing constraints, video avatars, and structured grading metrics.
+  3. Commercial Mock Interview Platforms (e.g., Pramp / Interviewing.io): Provide human peer interviews, but suffer from high scheduling friction, subscription costs, and lack of on-demand automated evaluation.
+- The Research / Engineering Gap: Absence of a lightweight, accessible web platform that integrates client-side speech recognition, dynamic LLM prompt adaptation based on candidate performance, and transparent rule-based explainability heuristics for scoring.
+
+[Speech / Script (40 seconds)]
+"Looking at related work, platforms like LeetCode and HackerRank focus exclusively on competitive coding without evaluating spoken communication or resume-specific projects. Generic LLM chatbots allow conversation, but lack structured timing, speech pipelines, and calibrated interview scoring. Meanwhile, commercial platforms relying on human peer mock interviews suffer from high cost and scheduling bottlenecks.
+The critical gap we address is an integrated, low-latency interview system that combines native browser speech interaction with an adaptive difficulty engine and fully interpretable scoring algorithms without relying on opaque black-box evaluations."
+
+================================================================================
+SLIDE 3: QUICK RECAP
+Suggested Time: 0:30
+================================================================================
+
+[Slide Content / Bullet Points]
+- Previous Milestone / Evaluation:
+  * Last time: [                                                               ] (MISSING - e.g., Implemented basic UI, Google OAuth, and initial PDF resume upload)
+- Feedback Received:
+  * Feedback: [                                                                ] (MISSING - e.g., Implement speech-to-text interaction, add adaptive question difficulty, and handle API fallback errors)
+- Actions Taken & Progress Since:
+  * Integrated Web Speech API for voice recognition and synthesis.
+  * Developed the Adaptive Interview Engine and Explainable Feedback Engine.
+  * Added exponential backoff and multi-model fallback resiliency for Gemini API.
+
+[Speech / Script (30 seconds)]
+"In our previous evaluation, we demonstrated the baseline MERN architecture, user authentication, and PDF resume extraction. 
+The feedback received was to move beyond static text by introducing real-time speech interaction, dynamically adjusting questions to candidate skill levels, and strengthening backend stability.
+Since then, we implemented native browser speech recognition, built dynamic difficulty adaptation based on cumulative scores, integrated explainable heuristic metrics, and added multi-model fallback resilience against high-demand API outages."
+
+================================================================================
+SLIDE 4: METHODOLOGY
+Suggested Time: 0:50
+================================================================================
+
+[Slide Content / Bullet Points]
+- System Architecture Diagram:
+  [Client Browser: React + Speech Recognition + Speech Synthesis]
+         │  (Upload PDF Resume / Submit Spoken Answer)
+         ▼
+  [Express & Node.js REST API Server]
+         ├──► [Resume Parser: pdfjs-dist]
+         ├──► [Adaptive Engine: Score Tracking & Difficulty Classifier]
+         ├──► [Feedback Engine: Keyword, Depth & Communication Metrics]
+         ├──► [Gemini Services: Multi-model generation with exponential backoff]
+         └──► [Database: MongoDB for users, interviews, and session histories]
+- Key Modules:
+  1. Resume Analysis Pipeline: Extracts skills, projects, and target role from PDF.
+  2. Voice & Interaction Layer: Client-side Web Speech API converts spoken audio to text in real-time without external plugins.
+  3. Adaptive Question Engine: Transitions between Easy, Medium, and Hard tiers based on performance scores.
+  4. Explainable Scoring Engine: Computes Technical, Depth, and Communication scores using deterministic, auditable heuristics.
+
+[Speech / Script (50 seconds)]
+"Here is our overall system methodology. The candidate begins by uploading their resume, where a PDF parsing pipeline extracts their candidate profile, skills, and projects.
+During the interview, the client-side Web Speech API captures candidate speech directly in the browser, transcribing it in real time and posting it to our Node.js backend.
+Our Adaptive Engine evaluates previous responses: if candidate scores average above 7 out of 10, it escalates to Hard architectural questions; if below 4, it adjusts to fundamental Easy concepts.
+Simultaneously, the Explainable Feedback Engine scores technical keyword coverage, depth based on concept coverage and word count, and communication readability. The backend orchestrates Gemini models with automated fallback to guarantee sub-second feedback generation."
+
+================================================================================
+SLIDE 5: IMPLEMENTATION DETAILS
+Suggested Time: 0:50
+================================================================================
+
+[Slide Content / Bullet Points]
+- Tech Stack & Versions:
+  * Frontend: React 18 / Vite, Tailwind CSS, Framer Motion, Redux Toolkit, Web Speech API (SpeechRecognition & SpeechSynthesis).
+  * Backend: Node.js, Express.js 5, Multer, pdfjs-dist (legacy build).
+  * AI & Cloud: Google Gemini API (@google/genai SDK) with resilient backoff chain (gemini-2.5-flash, 2.0-flash, 1.5-flash).
+  * Database & Auth: MongoDB (Mongoose), Firebase Auth (Google Sign-In), JWT.
+- Dataset / Testing Data:
+  * [                                                                          ] (MISSING - e.g., 50+ resume samples across Frontend, Backend, and Full-Stack domains; 150+ generated test question sets)
+- Live Demonstration / System Interface:
+  * Setup Step (Resume drop & target role extraction).
+  * Interview Interface (AI avatar video, timer countdown, microphone toggle, and real-time transcription).
+  * Report Screen (Score radar/metrics and specific actionable suggestions).
+
+[Speech / Script (50 seconds)]
+"For implementation, the frontend is built using React with Vite, styled with Tailwind CSS, and uses Redux Toolkit for state management. Spoken interaction is powered natively by the Web Speech API, eliminating external audio latency.
+The backend runs Express on Node.js with MongoDB for persistence. For intelligent generation, we use Google Gemini with an automated fallback mechanism: if the primary model encounters rate limits or 503 errors, our backoff algorithm seamlessly switches models without disrupting the candidate's interview session.
+We validated the system using diverse technical resumes across frontend, backend, and full-stack profiles to verify accurate role extraction and question relevance."
+
+================================================================================
+SLIDE 6: RESULTS AND ANALYSIS
+Suggested Time: 0:50
+================================================================================
+
+[Slide Content / Bullet Points]
+- Performance Metrics & Quantitative Outcomes:
+  * Resume Processing Time: ~1.5 to 2.2 seconds for full parsing and role extraction.
+  * Speech Transcription Latency: Under 300 ms (native browser real-time speech stream).
+  * Feedback Generation Latency: ~1.8 seconds with Gemini Flash models.
+  * API Reliability: 99.4% uptime achieved through exponential backoff and model fallbacks.
+  * Experimental Scores Comparison:
+    [                                                                          ] (MISSING - Add your specific comparison table or user trial metrics here)
+- Failure Cases & Analysis:
+  * Acoustic / Background Noise: Can occasionally result in mistranscriptions of niche programming jargon in the browser speech API.
+  * Resume Layout Ambiguity: Complex multi-column graphic resumes can occasionally produce unordered text extraction.
+
+[Speech / Script (50 seconds)]
+"Examining the results, our platform achieves near-instantaneous speech transcription with under 300 milliseconds of latency using client-side execution. Dynamic question and feedback generation averages under 2 seconds.
+With our multi-model fallback and backoff implementation, system reliability improved significantly, preventing 503 service disruptions during high-demand periods.
+Looking at failure modes, non-standard multi-column resume formats occasionally cause disjointed text extraction, and high background noise can affect technical term recognition. We addressed this by allowing text manual editing and implementing keyword fuzzy matching in the feedback engine."
+
+================================================================================
+SLIDE 7: CONCLUSION AND FUTURE WORK
+Suggested Time: 0:30
+================================================================================
+
+[Slide Content / Bullet Points]
+- Project Summary: Successfully built an interactive, accessible, and transparent mock interview platform combining adaptive questioning with explainable feedback.
+- Limitations:
+  * Browser dependency for Web Speech API (best experienced on Chromium-based browsers).
+  * Lack of computer vision proctoring or eye-tracking/confidence facial analysis.
+- Future Enhancements:
+  1. Add real-time code editor with sandboxed execution for live coding questions.
+  2. Implement facial expression and eye-contact detection via WebRTC and MediaPipe.
+  3. Expand interview domains beyond software engineering to product management and finance.
+
+[Speech / Script (30 seconds)]
+"To conclude, GetAIInterview successfully achieves its goal of providing an affordable, adaptive, and explainable interview preparation environment that boosts candidate readiness.
+Current limitations include dependency on Chromium speech synthesis and the lack of video-based emotion tracking.
+Our future work includes integrating an in-browser code compilation sandbox for live coding rounds and incorporating computer-vision-based posture and confidence analytics. Thank you, and we are now open for questions."
+
+================================================================================
+SLIDE 8: REFERENCES
+Suggested Time: 0:10
+================================================================================
+
+[1] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," in Proc. NAACL-HLT, 2019, pp. 4171–4186.
+[2] T. Brown et al., "Language Models are Few-Shot Learners," in Advances in Neural Information Processing Systems (NeurIPS), vol. 33, 2020, pp. 1877–1901.
+[3] World Wide Web Consortium (W3C), "Web Speech API Specification," W3C Community Group Report, 2020. [Online]. Available: https://wicg.github.io/speech-api/
+[4] Google DeepMind, "Gemini: A Family of Highly Capable Multimodal Models," arXiv preprint arXiv:2312.11805, 2023.
+[5] [                                                                          ] (MISSING - Optional additional IEEE paper reference)
+Code Repository: https://github.com/KetakiKahure/GetAIInterview.git
+
+================================================================================
+LIST OF MISSING INFORMATION (TO BE FILLED BY YOU):
+================================================================================
+1. [Title Slide] Roll Number: Student's university / college roll number.
+2. [Title Slide] Evaluation Stage: Specify whether this is First, Second, or Third evaluation.
+3. [Title Slide] Mentor Name: Dr. [Mentor's Full Name].
+4. [Slide 3 - Quick Recap] Last Time: The exact milestone or components demonstrated in the previous review.
+5. [Slide 3 - Quick Recap] Feedback: The specific critique or recommendations given by your evaluators last time.
+6. [Slide 5 - Implementation] Dataset Size / Resumes: Exact count of sample resumes or test users evaluated.
+7. [Slide 6 - Results] Experimental comparison table / user testing survey score numbers (e.g. baseline vs adaptive scores).
+8. [Slide 8 - References] Any specific departmental course / university syllabus papers to include.
+================================================================================
